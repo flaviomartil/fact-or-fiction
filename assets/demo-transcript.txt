@@ -1,0 +1,49 @@
+$ fof --no-color doctor
+Fact or Fiction v0.1.0 | Python 3.11.18 | SQLite 3.54.1 | Status: HEALTHY
+Note: All receipts accounted for. No logical explosions detected.
+
+$ fof --no-color demo
+[1;36m=== Fact or Fiction — Contested Evidence Court ===[0m
+Receipts: 3 | Assertions: 5 | Verdicts: 4 | ATMS Nogoods: 2
+
+[1;34m[1] Source Receipts (Immutable SHA-256 Spans)[0m
+  - paper-alpha-2024 [[32mACTIVE[0m] sha256:87b4126c877b.. (114-248) :: Alpha Trial: Rapid Neuro-Response in Adult ICU & Pediatric Cohorts
+  - paper-beta-2024 [[32mACTIVE[0m] sha256:d46ff7c444e5.. (402-536) :: Beta Multicenter Replication & Geriatric Efficacy Audit
+  - preprint-gamma-2025 [[32mACTIVE[0m] sha256:9a3aef65ad9c.. (88-204) :: Gamma Preprint: Anomalous Latency Spike in Adult ICU
+
+[1;34m[2] Contradiction Court Verdicts[0m
+  - [[32mSCOPE_DISJOINT[0m] alpha-eff-01 vs beta-eff-01 (finished-by) -> Disjoint cohorts (pediatric-cohort vs geriatric-cohort)
+  - [[32mUNIT_RECONCILED[0m] alpha-lat-01 vs beta-lat-01 (finished-by) -> Reconciled 120.0 ms == 0.12 s (0.12 s)
+  - [[31mCONTRADICTION[0m] alpha-lat-01 vs gamma-lat-01 (finished-by) -> Overlapping scope & time (finished-by) with conflicting values: 0.12 s vs 0.45 s
+  - [[31mCONTRADICTION[0m] beta-lat-01 vs gamma-lat-01 (finished-by) -> Overlapping scope & time (finished-by) with conflicting values: 0.12 s vs 0.45 s
+
+[1;34m[3] ATMS & 4-Valued Belnap Ledger[0m
+  - atms-001 [[1;32mTRUE[0m] Drug-X | efficacy_rate | geriatric-cohort | us-east => 0.42 ratio | active_envs={A:paper-beta-2024}
+  - atms-002 [[1;32mTRUE[0m] Drug-X | efficacy_rate | pediatric-cohort | nordic => 0.785 ratio | active_envs={A:paper-alpha-2024}
+  - atms-003 [[1;33mCONTESTED[0m] Drug-X | latency_reduction | adult-icu | eu-central => CONTESTED: 0.12 s vs 0.45 s | active_envs={A:paper-alpha-2024}, {A:paper-beta-2024}, {A:preprint-gamma-2025}
+
+[1;33m[4] Minimal ATMS Nogoods[0m
+  - nogood{A:paper-alpha-2024, A:preprint-gamma-2025}
+  - nogood{A:paper-beta-2024, A:preprint-gamma-2025}
+
+$ fof --no-color demo --retract
+[1;36m=== Fact or Fiction — Post-Surgery Evidence Court ===[0m
+Receipts: 3 | Assertions: 5 | Verdicts: 2 | ATMS Nogoods: 0
+
+[1;34m[1] Source Receipts (Immutable SHA-256 Spans)[0m
+  - paper-alpha-2024 [[32mACTIVE[0m] sha256:87b4126c877b.. (114-248) :: Alpha Trial: Rapid Neuro-Response in Adult ICU & Pediatric Cohorts
+  - paper-beta-2024 [[32mACTIVE[0m] sha256:d46ff7c444e5.. (402-536) :: Beta Multicenter Replication & Geriatric Efficacy Audit
+  - preprint-gamma-2025 [[1;31mRETRACTED[0m] sha256:9a3aef65ad9c.. (88-204) :: Gamma Preprint: Anomalous Latency Spike in Adult ICU
+      Surgery Note: Retracted: telemetry clock drift invalidated millisecond timestamps
+
+[1;34m[2] Contradiction Court Verdicts[0m
+  - [[32mSCOPE_DISJOINT[0m] alpha-eff-01 vs beta-eff-01 (finished-by) -> Disjoint cohorts (pediatric-cohort vs geriatric-cohort)
+  - [[32mUNIT_RECONCILED[0m] alpha-lat-01 vs beta-lat-01 (finished-by) -> Reconciled 120.0 ms == 0.12 s (0.12 s)
+
+[1;34m[3] ATMS & 4-Valued Belnap Ledger[0m
+  - atms-001 [[1;32mTRUE[0m] Drug-X | efficacy_rate | geriatric-cohort | us-east => 0.42 ratio | active_envs={A:paper-beta-2024}
+  - atms-002 [[1;32mTRUE[0m] Drug-X | efficacy_rate | pediatric-cohort | nordic => 0.785 ratio | active_envs={A:paper-alpha-2024}
+  - atms-003 [[1;32mTRUE[0m] Drug-X | latency_reduction | adult-icu | eu-central => 0.12 s | active_envs={A:paper-alpha-2024}, {A:paper-beta-2024}
+
+$ fof --format html --output dossier.html demo --retract
+Wrote html dossier to dossier.html

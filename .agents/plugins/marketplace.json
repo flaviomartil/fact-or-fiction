@@ -1,0 +1,15 @@
+{
+  "name": "fact-or-fiction-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "fact-or-fiction",
+      "source": ".",
+      "description": "Facts have receipts. Beliefs have a history. Bitemporal provenance receipts, Contradiction Court, and ATMS belief surgery.",
+      "version": "0.1.0",
+      "skills": ["./skills/fof", "./skills/fact-or-fiction"]
+    }
+  ]
+}

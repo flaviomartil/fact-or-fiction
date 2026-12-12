@@ -1,0 +1,33 @@
+{
+  "name": "fact-or-fiction",
+  "version": "0.1.0",
+  "description": "Facts have receipts. Beliefs have a history. Bitemporal provenance receipts, Contradiction Court (SI units, Allen intervals, scope gating), and ATMS + 4-valued Belnap belief surgery.",
+  "author": {
+    "name": "Himanshu Tripathi"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/himanshu5trpth/fact-or-fiction",
+  "repository": "https://github.com/himanshu5trpth/fact-or-fiction",
+  "keywords": [
+    "neurosymbolic-ai",
+    "belief-revision",
+    "atms",
+    "provenance",
+    "bitemporal",
+    "mcp",
+    "json-ld"
+  ],
+  "skills": [
+    "./skills/fof",
+    "./skills/fact-or-fiction"
+  ],
+  "mcpServers": {
+    "fact-or-fiction": {
+      "command": "python3",
+      "args": ["-m", "fact_or_fiction.cli", "mcp"],
+      "env": {
+        "PYTHONPATH": "./src"
+      }
+    }
+  }
+}

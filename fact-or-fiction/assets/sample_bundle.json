@@ -1,0 +1,23 @@
+{
+  "receipt": {
+    "source_id": "paper-delta-2025",
+    "title": "Delta Cohort Follow-up",
+    "quote": "Drug-X maintained 120 ms latency reduction in adult-icu (eu-central).",
+    "char_start": 10,
+    "char_end": 78,
+    "recorded_at": "2025-03-01T10:00:00Z"
+  },
+  "assertions": [
+    {
+      "subject": "Drug-X",
+      "predicate": "latency_reduction",
+      "value": 120.0,
+      "unit": "ms",
+      "cohort": "adult-icu",
+      "location": "eu-central",
+      "valid_from": "2025-01-01T00:00:00Z",
+      "valid_to": "2025-12-31T23:59:59Z",
+      "recorded_at": "2025-03-01T10:00:00Z"
+    }
+  ]
+}

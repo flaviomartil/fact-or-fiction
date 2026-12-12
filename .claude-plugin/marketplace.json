@@ -1,0 +1,16 @@
+{
+  "name": "fact-or-fiction-marketplace",
+  "owner": {
+    "name": "Himanshu Tripathi"
+  },
+  "plugins": [
+    {
+      "name": "fact-or-fiction",
+      "source": ".",
+      "description": "Bitemporal provenance receipts, Contradiction Court, and ATMS belief surgery.",
+      "version": "0.1.0",
+      "category": "science",
+      "tags": ["neurosymbolic", "provenance", "atms", "bitemporal", "belnap"]
+    }
+  ]
+}
